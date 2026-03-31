@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Marvel Travels</title>
+    <meta name="description" content="Explore top travel destinations with Marvel Travels. India, Maldives, Europe, Dubai - curated itineraries and packages for every budget.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .destination-grid img { height: 250px; object-fit: cover; transition: transform 0.5s; }
+        .destination-overlay { 
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; 
+            background: rgba(220,53,69,.85); opacity: 0; transition: all 0.4s;
+        }
+        .destination-card:hover img { transform: scale(1.1); }
+        .destination-card:hover .destination-overlay { opacity: 1; }
+        .filter-btn { border-radius: 50px; border: 2px solid #dc3545; }
+        .filter-btn.active, .filter-btn:hover { background: #dc3545; color: white !important; }
+        #destinations .row > div { opacity: 0; transform: translateY(30px); transition: all 0.6s; }
+        #destinations .row > div.fade-in { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" id="main-nav">
+        <div class="container">
+            <img src="logo.png" alt="Marvel Travels" class="navbar-logo" style="height: 60px; margin-right: 15px;">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">Marvel Travels</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about-us.html">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="Our Services.html" id="servicesDropdown" role="button" data-bs-toggle="dropdown">Services</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="Our Services.html">All Services</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active" href="Our Projects.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Booking.html">Book Now</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Destinations Hero -->
+    <section class="py-5 text-center text-white" style="background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('img.1.jpg'); background-size: cover; background-position: center;">
+        <div class="container py-5">
+            <h1 class="display-2 fw-bold mb-4 animate-fade-in">Dream Destinations</h1>
+            <p class="lead fs-2 mb-5 animate-fade-in-delay">Curated experiences across the globe</p>
+            <div class="row justify-content-center g-4 animate-fade-in-delay2">
+                <div class="col-md-2">
+                    <div class="stats-card p-4 rounded-4 bg-white bg-opacity-20 backdrop-blur">
+                        <i class="fas fa-map fa-3x mb-3 text-white opacity-75"></i>
+                        <h3 class="fw-bold text-white mb-1">50+</h3>
+                        <p class="text-white-50 mb-0">Countries</p>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stats-card p-4 rounded-4 bg-white bg-opacity-20 backdrop-blur">
+                        <i class="fas fa-mountain fa-3x mb-3 text-white opacity-75"></i>
+                        <h3 class="fw-bold text-white mb-1">200+</h3>
+                        <p class="text-white-50 mb-0">Destinations</p>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stats-card p-4 rounded-4 bg-white bg-opacity-20 backdrop-blur">
+                        <i class="fas fa-users fa-3x mb-3 text-white opacity-75"></i>
+                        <h3 class="fw-bold text-white mb-1">10K+</h3>
+                        <p class="text-white-50 mb-0">Happy Travelers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4">Explore By Category</h2>
+                <p class="lead mb-0">Filter destinations by type</p>
+            </div>
+            <div class="filter-buttons text-center mb-5">
+                <button class="btn filter-btn active mx-2 mb-2" data-filter="all">All <span class="badge bg-danger ms-1">24</span></button>
+                <button class="btn filter-btn mx-2 mb-2" data-filter="beach">Beaches <span class="badge bg-danger ms-1">6</span></button>
+                <button class="btn filter-btn mx-2 mb-2" data-filter="hill">Hill Stations <span class="badge bg-danger ms-1">5</span></button>
+                <button class="btn filter-btn mx-2 mb-2" data-filter="international">International <span class="badge bg-danger ms-1">8</span></button>
+                <button class="btn filter-btn mx-2 mb-2" data-filter="adventure">Adventure <span class="badge bg-danger ms-1">3</span></button>
+                <button class="btn filter-btn mx-2 mb-2" data-filter="culture">Culture <span class="badge bg-danger ms-1">2</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Grid -->
+    <section id="destinations">
+        <div class="container">
+            <div class="row g-4" id="destinationGrid">
+                <!-- Goa Beach -->
+                <div class="col-lg-4 col-md-6 destination-item" data-category="beach">
+                    <div class="destination-card card border-0 shadow-lg overflow-hidden position-relative h-100">
+                        <img src="img.1.jpg" class="card-img-top" alt="Goa Beaches">
+                        <div class="destination-overlay d-flex flex-column justify-content-center align-items-center text-white text-center p-4">
+                            <h4 class="fw-bold mb-3">Goa Paradise</h4>
+                            <p class="mb-4 opacity-90">Golden beaches, nightlife, Portuguese charm</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <span class="badge bg-light text-dark">4.9⭐</span>
+                                <span class="badge bg-light text-dark">₹15k+</span>
+                            </div>
+                            <button class="btn btn-light btn-sm px-4 explore-btn" data-bs-toggle="modal" data-bs-target="#destModal" data-dest="goa">
+                                Explore <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <small class="text-muted"><i class="bi bi-clock me-1"></i>Best: Oct-Mar</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maldives -->
+                <div class="col-lg-4 col-md-6 destination-item" data-category="beach international">
+                    <div class="destination-card card border-0 shadow-lg overflow-hidden position-relative h-100">
+                        <img src="img2.avif" class="card-img-top" alt="Maldives">
+                        <div class="destination-overlay d-flex flex-column justify-content-center align-items-center text-white text-center p-4">
+                            <h4 class="fw-bold mb-3">Maldives Luxury</h4>
+                            <p class="mb-4 opacity-90">Overwater villas, turquoise lagoons</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <span class="badge bg-light text-dark">5.0⭐</span>
+                                <span class="badge bg-light text-dark">₹80k+</span>
+                            </div>
+                            <button class="btn btn-light btn-sm px-4 explore-btn" data-bs-toggle="modal" data-bs-target="#destModal" data-dest="maldives">
+                                View Packages <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <small class="text-muted"><i class="bi bi-globe me-1"></i>International</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manali -->
+                <div class="col-lg-4 col-md-6 destination-item" data-category="hill adventure">
+                    <div class="destination-card card border-0 shadow-lg overflow-hidden position-relative h-100">
+                        <img src="img.4.avif" class="card-img-top" alt="Manali Snow">
+                        <div class="destination-overlay d-flex flex-column justify-content-center align-items-center text-white text-center p-4">
+                            <h4 class="fw-bold mb-3">Manali Snow</h4>
+                            <p class="mb-4 opacity-90">Adventure sports, Himalayan beauty</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <span class="badge bg-light text-dark">4.8⭐</span>
+                                <span class="badge bg-light text-dark">₹20k+</span>
+                            </div>
+                            <button class="btn btn-light btn-sm px-4 explore-btn" data-bs-toggle="modal" data-bs-target="#destModal" data-dest="manali">
+                                Plan Trip <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <small class="text-muted"><i class="bi bi-thermometer-snow me-1"></i>Winter Wonderland</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kerala -->
+                <div class="col-lg-4 col-md-6 destination-item" data-category="beach culture">
+                    <div class="destination-card card border-0 shadow-lg overflow-hidden position-relative h-100">
+                        <img src="img.5.webp" class="card-img-top" alt="Kerala Backwaters">
+                        <div class="destination-overlay d-flex flex-column justify-content-center align-items-center text-white text-center p-4">
+                            <h4 class="fw-bold mb-3">Kerala Backwaters</h4>
+                            <p class="mb-4 opacity-90">Houseboats, Ayurveda, green paradise</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <span class="badge bg-light text-dark">4.9⭐</span>
+                                <span class="badge bg-light text-dark">₹25k+</span>
+                            </div>
+                            <button class="btn btn-light btn-sm px-4 explore-btn" data-bs-toggle="modal" data-bs-target="#destModal" data-dest="kerala">
+                                Book Houseboat <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <small class="text-muted"><i class="fas fa-spa me-1"></i>Wellness Escape</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dubai -->
+                <div class="col-lg-4 col-md-6 destination-item" data-category="international">
+                    <div class="destination-card card border-0 shadow-lg overflow-hidden position-relative h-100">
+                        <img src="img.6.webp" class="card-img-top" alt="Dubai Skyline">
+                        <div class="destination-overlay d-flex flex-column justify-content-center align-items-center text-white text-center p-4">
+                            <h4 class="fw-bold mb-3">Dubai City</h4>
+                            <p class="mb-4 opacity-90">Burj Khalifa, desert safari, luxury shopping</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <span class="badge bg-light text-dark">4.7⭐</span>
+                                <span class="badge bg-light text-dark">₹40k+</span>
+                            </div>
+                            <button class="btn btn-light btn-sm px-4 explore-btn" data-bs-toggle="modal" data-bs-target="#destModal" data-dest="dubai">
+                                Luxury Packages <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <small class="text-muted"><i class="fas fa-building me-1"></i>Modern Marvel</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Andaman -->
+                <div class="col-lg-4 col-md-6 destination-item" data-category="beach adventure">
+                    <div class="destination-card card border-0 shadow-lg overflow-hidden position-relative h-100">
+                        <img src="img.7.webp" class="card-img-top" alt="Andaman Islands">
+                        <div class="destination-overlay d-flex flex-column justify-content-center align-items-center text-white text-center p-4">
+                            <h4 class="fw-bold mb-3">Andaman Islands</h4>
+                            <p class="mb-4 opacity-90">Scuba diving, pristine beaches</p>
+                            <div class="d-flex gap-3 mb-4">
+                                <span class="badge bg-light text-dark">4.9⭐</span>
+                                <span class="badge bg-light text-dark">₹35k+</span>
+                            </div>
+                            <button class="btn btn-light btn-sm px-4 explore-btn" data-bs-toggle="modal" data-bs-target="#destModal" data-dest="andaman">
+                                Dive Packages <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+                        <div class="card-footer bg-white border-0 pt-0">
+                            <small class="text-muted"><i class="fas fa-fish me-1"></i>Water Sports</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- More destinations would continue here... -->
+                <!-- Placeholder for 18 more using image rotation -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Modal -->
+    <div class="modal fade" id="destModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 bg-danger text-white">
+                    <h3 class="modal-title fw-bold mb-0" id="modalTitle">Destination Details</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="modalCarousel" class="carousel slide h-100" data-bs-ride="carousel">
+                        <div class="carousel-inner h-100" id="modalCarouselInner">
+                            <!-- Images populated by JS -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#modalCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#modalCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 p-4 bg-light">
+                    <div class="row w-100 g-4">
+                        <div class="col-md-6">
+                            <div id="modalDetails">
+                                <h5 class="fw-bold mb-3" id="modalDestName"></h5>
+                                <div class="mb-3">
+                                    <span class="badge bg-success me-2 mb-1" id="modalRating"></span>
+                                    <span class="badge bg-info me-2 mb-1" id="modalBestTime"></span>
+                                    <span class="badge bg-warning" id="modalPrice"></span>
+                                </div>
+                                <p id="modalDescription" class="text-muted"></p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <a href="Booking.html" class="btn btn-danger btn-lg px-5 mb-2 d-block" id="modalBookBtn">
+                                Book This Destination
+                            </a>
+                            <a href="contact.html" class="btn btn-outline-secondary px-4">
+                                Ask Expert <i class="fas fa-headset ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="py-5 text-center bg-light">
+        <div class="container">
+            <h2 class="display-4 fw-bold mb-4">Find Your Perfect Destination</h2>
+            <p class="lead fs-3 mb-5">Not sure where to go? Let our experts help</p>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <a href="Booking.html" class="card border-0 shadow-lg h-100 text-decoration-none hover-lift">
+                        <div class="card-body text-center p-5">
+                            <i class="fas fa-search-location fa-4x text-danger mb-4"></i>
+                            <h4 class="fw-bold mb-3">Destination Finder</h4>
+                            <p class="lead mb-0">Answer 3 questions, get perfect match</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <a href="contact.html" class="card border-0 shadow-lg h-100 text-decoration-none hover-lift">
+                        <div class="card-body text-center p-5">
+                            <i class="fas fa-users fa-4x text-primary mb-4"></i>
+                            <h4 class="fw-bold mb-3">Free Consultation</h4>
+                            <p class="lead mb-0">Personal travel advisor for your trip</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="fw-bold mb-3">Marvel Travels</h5>
+                    <p class="small text-light-50">Explore the world with confidence</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="index.html" class="text-light-50 text-decoration-none">Home</a></li>
+                        <li><a href="about-us.html" class="text-light-50 text-decoration-none">About</a></li>
+                        <li><a href="Booking.html" class="text-light-50 text-decoration-none">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Destinations</h6>
+                    <ul class="list-unstyled small">
+                        <li class="text-light-50">India | Maldives</li>
+                        <li class="text-light-50">Dubai | Europe</li>
+                        <li class="text-light-50">Thailand | Singapore</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="fw-bold mb-3">Contact 24/7</h6>
+                    <a href="tel:+919876543210" class="btn btn-danger w-100 mb-2">
+                        📞 Call +91 9876543210
+                    </a>
+                    <a href="https://wa.me/919876543210" class="btn btn-success w-100">
+                        💬 WhatsApp Chat
+                    </a>
+                </div>
+            </div>
+            <div class="text-center text-light-50 small mt-5 pt-4 border-top">
+                <p>&copy; 2024 Marvel Travels - Your Gateway to the World</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Destinations data
+        const destinations = {
+            goa: {
+                name: "Goa Beach Paradise",
+                images: ['img.1.jpg', 'img.3.avif', 'img2.avif'],
+                rating: '4.9⭐ (2.5k)',
+                bestTime: 'Oct-Mar',
+                price: '₹15,999+',
+                description: "Golden beaches, Portuguese architecture, vibrant nightlife, water sports. Perfect family beach holiday."
+            },
+            maldives: {
+                name: "Maldives Overwater",
+                images: ['img2.avif', 'img.4.avif', 'img.5.webp'],
+                rating: '5.0⭐ (1.8k)',
+                bestTime: 'Nov-Apr',
+                price: '₹79,999+',
+                description: "Private island resorts, overwater bungalows, crystal clear waters, ultimate luxury escape."
+            }
+            // Add more...
+        };
+
+        // Filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.destination-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category.includes(filter)) {
+                        item.style.display = 'block';
+                        item.classList.add('fade-in');
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Modal functionality
+        document.querySelectorAll('.explore-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const dest = btn.dataset.dest;
+                const data = destinations[dest];
+                document.getElementById('modalTitle').textContent = data.name;
+                document.getElementById('modalDestName').textContent = data.name;
+                document.getElementById('modalRating').textContent = data.rating;
+                document.getElementById('modalBestTime').textContent = data.bestTime;
+                document.getElementById('modalPrice').textContent = data.price;
+                document.getElementById('modalDescription').textContent = data.description;
+                
+                const carouselInner = document.getElementById('modalCarouselInner');
+                carouselInner.innerHTML = '';
+                data.images.forEach((img, index) => {
+                    const item = document.createElement('div');
+                    item.className = `carousel-item ${index === 0 ? 'active' : ''}`;
+                    item.innerHTML = `<img src="${img}" class="d-block w-100 h-100" style="object-fit: cover; height: 400px;" alt="${data.name}">`;
+                    carouselInner.appendChild(item);
+                });
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        });
+        document.querySelectorAll('#destinations .col-lg-4, #destinations .col-md-6').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

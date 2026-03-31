@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Marvel Travels</title>
+    <meta name="description" content="Contact Marvel Travels for travel bookings, inquiries, support. Phone, email, WhatsApp, office locations across India.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" id="main-nav">
+        <div class="container">
+            <img src="logo.png" alt="Marvel Travels" class="navbar-logo" style="height: 60px; margin-right: 15px;">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">Marvel Travels</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about-us.html">About</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <div class="dropdown-menu">
+                            <a class="dropdown-item" href="Our Services.html">All Services</a>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="Our Projects.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Booking.html">Book Now</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Hero -->
+    <section class="py-5 bg-primary text-white text-center">
+        <div class="container py-lg-5">
+            <h1 class="display-3 fw-bold mb-4">Get In Touch</h1>
+            <p class="lead fs-3 mb-4">Ready to start planning? Our experts are here 24/7</p>
+            <div class="row justify-content-center g-4 mb-5">
+                <div class="col-md-3">
+                    <div class="bg-white bg-opacity-25 p-4 rounded-4">
+                        <i class="fas fa-phone fa-2x text-white mb-3"></i>
+                        <h5 class="fw-bold">Call Us</h5>
+                        <p class="mb-0 fs-5"><a href="tel:+919876543210" class="text-white text-decoration-none">+91 98765 43210</a></p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="bg-white bg-opacity-25 p-4 rounded-4">
+                        <i class="fab fa-whatsapp fa-2x text-success mb-3"></i>
+                        <h5 class="fw-bold">WhatsApp</h5>
+                        <p class="mb-0 fs-5"><a href="https://wa.me/919876543210" class="text-white text-decoration-none">Chat Now</a></p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="bg-white bg-opacity-25 p-4 rounded-4">
+                        <i class="fas fa-envelope fa-2x text-white mb-3"></i>
+                        <h5 class="fw-bold">Email</h5>
+                        <p class="mb-0 fs-5"><a href="mailto:info@marveltravels.com" class="text-white text-decoration-none">info@marveltravels.com</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-lg-7">
+                    <h2 class="h1 fw-bold mb-4">Send Message</h2>
+                    <form id="contactFormMain">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold fs-5">Full Name *</label>
+                                <input type="text" class="form-control form-control-lg" name="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold fs-5">Email Address *</label>
+                                <input type="email" class="form-control form-control-lg" name="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold fs-5">Phone</label>
+                                <input type="tel" class="form-control form-control-lg" name="phone">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold fs-5">Subject</label>
+                                <select class="form-select form-select-lg" name="subject">
+                                    <option>Booking Inquiry</option>
+                                    <option>Package Details</option>
+                                    <option>Visa Assistance</option>
+                                    <option>Refund/Change</option>
+                                    <option>General Query</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold fs-5 mt-4">Message *</label>
+                            <textarea class="form-control" name="message" rows="6" required placeholder="Tell us about your travel plans..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-lg px-5">
+                            <span class="send-text">Send Message</span>
+                            <span class="sent-text d-none">
+                                <i class="fas fa-check-circle me-2"></i>Sent!
+                            </span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info Cards -->
+                <div class="col-lg-5">
+                    <h2 class="h1 fw-bold mb-4">Contact Details</h2>
+                    
+                    <div class="contact-card mb-4 p-4 bg-light rounded-4 shadow-sm hover-lift">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-3 me-4">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Head Office</h5>
+                                <p class="mb-1">Marvel Tower, MG Road<br>Pune, Maharashtra 411001</p>
+                                <small class="text-muted">Mon-Sat 10AM-7PM</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card mb-4 p-4 bg-light rounded-4 shadow-sm hover-lift">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-success bg-opacity-10 text-success p-3 rounded-3 me-4">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Branch Office</h5>
+                                <p class="mb-1">Bandra West, Mumbai<br>Maharashtra 400050</p>
+                                <small class="text-muted">Mon-Sat 9AM-8PM</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card p-4 bg-light rounded-4 shadow-sm hover-lift">
+                        <div class="row g-3 text-center">
+                            <div class="col-6">
+                                <div class="p-3">
+                                    <a href="tel:+919876543210" class="btn btn-outline-danger w-100">
+                                        <i class="fas fa-phone me-2"></i>Call Now
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-3">
+                                    <a href="https://wa.me/919876543210" class="btn btn-success w-100">
+                                        <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-0">
+        <div class="container-fluid px-0">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.146049704308!2d73.85513731530804!3d18.52042938596499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c1224c266c15%3A0xf9421d2674b1f46b!2sPune%2C%20Maharashtra%2C%20India!5e0!3m2!1sen!2sin!4v1727406772247!5m2!1sen!2sin" 
+                    class="w-100 border-0" style="height: 500px; filter: grayscale(0.3) contrast(1.2);" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Frequently Asked Questions</h2>
+                <p class="lead">Common travel queries answered</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item border-0 shadow-sm mb-3 rounded-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How soon can I get my booking confirmed?
+                                </button>
+                            </h3>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Most bookings are confirmed within 2 hours during business hours. Flights and hotels may take up to 24 hours for final confirmation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3 rounded-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What payment methods do you accept?
+                                </button>
+                            </h3>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    All major cards (Visa, Mastercard, RuPay), UPI, Net Banking, Wallets (Paytm, PhonePe), EMI options, and bank transfers. Full payment protection.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3 rounded-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Can I cancel or modify my booking?
+                                </button>
+                            </h3>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, free cancellation within 24 hours. Standard cancellation policy applies afterward with full refund minus processing fees. Easy modifications available.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm rounded-3">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button fw-bold collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    Do you provide travel insurance?
+                                </button>
+                            </h3>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Comprehensive travel insurance available at nominal cost covering trip cancellation, medical emergencies, baggage loss, and more.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="fw-bold mb-4">Marvel Travels</h5>
+                    <p class="text-light-50 mb-3">24/7 Travel Support | Licensed Agency | GSTIN: 27ABCDE1234F1Z5</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="btn btn-outline-light btn-sm rounded-circle"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="Booking.html" class="text-light-50 text-decoration-none">Book Trip</a></li>
+                        <li><a href="Our Services.html" class="text-light-50 text-decoration-none">Packages</a></li>
+                        <li><a href="#" class="text-light-50 text-decoration-none">Visa Help</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Support</h6>
+                    <ul class="list-unstyled small">
+                        <li class="text-light-50 mb-1"><i class="bi bi-clock me-2"></i>24/7 Available</li>
+                        <li class="text-light-50 mb-1"><i class="fas fa-shield-alt me-2"></i>Secure Payments</li>
+                        <li class="text-light-50"><i class="fas fa-file-invoice-dollar me-2"></i>Transparent Pricing</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Emergency</h6>
+                    <div class="mb-3">
+                        <a href="tel:+919876543210" class="btn btn-danger w-100 mb-2">
+                            <i class="fas fa-phone me-2"></i>Call Emergency
+                        </a>
+                        <a href="https://wa.me/919876543210" class="btn btn-success w-100">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp Help
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 opacity-25">
+            <div class="text-center text-light-50 small py-3">
+                <p>&copy; 2024 Marvel Travels | IATA Accredited | Trusted by 10,000+ Travelers</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+.navbar {
+            background-color: #ca5367;
+            border-bottom: 1px solid #be3131;
+            background-color: #a52525; /* Change to your desired color */
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 2rem;
+        }
+        .navbar-nav {
+            flex-grow: 1;
+            justify-content: center;
+        }
+        .navbar-nav ul {
+            display: flex;
+            align-items: center;
+        }
+        .navbar-nav .nav-item {
+            padding: 0 15px;
+        }
+        .navbar-light .nav-link {
+            color: #000;
+            font-weight: 500;
+        }
+        .navbar-light .nav-link:hover {
+            color: #007bff;
+        }
+        @media (max-width: 768px) {
+            .navbar-nav {
+                justify-content: flex-start;
+            }
+        }
+        .carousel-item {
+            position: relative;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Black overlay */
+        }
+        .carousel-caption {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+        }
+        .carousel-caption h1 {
+            font-weight: bold;
+            font-size: 3rem;
+        }
+        .carousel-caption p {
+            font-size: 1.2rem;
+        }
+        .btn-read-more {
+            margin-top: 20px;
+            background-color: #b42424;
+            border-color: #93303a;
+        }
+        .btn-read-more:hover {
+            background-color: #a13c3c;
+            border-color: #b73947;
+        }
+        /* Section Styling */
+section {
+    padding: 60px 0;
+}
+
+section h2 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+section h4 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+section p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+
+section .btn-primary {
+    background-color: #b13535;
+    border-color: #cb4747;
+}
+
+section .btn-primary:hover {
+    background-color: #d0525e;
+    border-color: #c44141;
+}
+
+/* Image Styling */
+section img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    section h2 {
+        font-size: 2rem;
+    }
+    section h4 {
+        font-size: 1.25rem;
+    }
+    section p {
+        font-size: 0.9rem;
+    }
+}
+.about-section {
+  padding: 80px 0;
+  background-color: #f9f9f9;
+}
+
+/* Main Heading */
+.about-section .section-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+/* Tab Boxes */
+.about-box {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.about-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Box Heading */
+.about-box h4 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #000;
+}
+
+/* Box Paragraph */
+.about-box p {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* Learn More Button */
+.about-box .btn {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 30px;
+  background-color: #000;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.about-box .btn:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* Right Side Image */
+.about-image img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991px) {
+  .about-section {
+    text-align: center;
+  }
+
+  .about-image {
+    margin-top: 30px;
+  }
+}
+/* Modern and Classy About Us Section */
+.about-section {
+  padding: 80px 0;
+  background-color: #f8f9fa; /* Light and clean background */
+}
+
+.about-section .section-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #333; /* Dark, elegant text */
+}
+
+.about-box {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.about-box h4 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #000;
+}
+
+.about-box p {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.about-box .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 25px;
+  background-color: #000;
+  color: #fff;
+  transition: background-color 0.3s;
+}
+
+.about-box .btn:hover {
+  background-color: #333;
+}
+
+.about-image img {
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+  .about-section {
+    text-align: center;
+  }
+
+  .about-box {
+    margin-bottom: 30px;
+  }
+}
+.site-footer {
+  background-color: #222;
+  color: #fff;
+  padding: 40px 0;
+}
+
+.site-footer .footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.site-footer h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.site-footer p,
+.site-footer ul {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.site-footer .form-control {
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.site-footer .btn-primary {
+  background-color: #f39c12;
+  border: none;
+}
+
+.site-footer .footer-social .social-links {
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer .footer-social .social-links li {
+  display: inline;
+  margin-right: 10px;
+}
+
+.site-footer .footer-social .social-links li a {
+  color: #fff;
+  font-size: 18px;
+}
+
+.site-footer .footer-social .social-links li a:hover {
+  color: #f39c12;
+}
